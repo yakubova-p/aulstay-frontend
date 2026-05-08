@@ -1,5 +1,7 @@
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { images } from "../../constants/images.js";
+import styles from "./Footer.module.css";
+
 const FOOTER_COLS = [
   { title: "Туры", items: ["Озеро возле гор", "Ночь в горах", "Йога в горах", "Рассвет"] },
   { title: "Компания", items: ["Про гида", "Блог", "Отзывы", "Контакты"] },
@@ -7,77 +9,35 @@ const FOOTER_COLS = [
 
 export function Footer() {
   const isMobile = useIsMobile();
+  const footerClassName = `${styles.footer} ${isMobile ? styles.footerMobile : ""}`;
+  const innerClassName = `${styles.inner} footer-inner ${isMobile ? styles.innerMobile : ""}`;
+  const brandClassName = `${styles.brand} ${isMobile ? styles.brandMobile : ""}`;
+  const brandTextClassName = `${styles.brandText} ${isMobile ? styles.brandTextMobile : ""}`;
+  const colsClassName = `${styles.cols} footer-cols ${isMobile ? styles.colsMobile : ""}`;
+  const colTitleClassName = `${styles.colTitle} ${isMobile ? styles.colTitleMobile : ""}`;
+  const bottomClassName = `${styles.bottom} ${isMobile ? styles.bottomMobile : ""}`;
 
   return (
-    <footer
-      style={{
-        background: "#0D1C14",
-        padding: isMobile ? "44px 20px 24px" : "54px 60px 30px",
-      }}
-    >
-      <div
-        className="footer-inner"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: isMobile ? 32 : 48,
-          marginBottom: isMobile ? 40 : 48,
-        }}
-      >
-        <div style={{ maxWidth: 270 }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: isMobile ? 10 : 12,
-              marginBottom: isMobile ? 14 : 16,
-            }}
-          >
+    <footer className={footerClassName}>
+      <div className={innerClassName}>
+        <div className={styles.brandWrap}>
+          <div className={brandClassName}>
             <img
               src={images.logo}
               alt="Гид"
-              style={{ width: "21%", height: "100%", objectFit: "cover" }}
-            /> 
-            <span
-              style={{
-                fontSize: isMobile ? 13 : 14,
-                fontWeight: 700,
-                color: "#fff",
-                letterSpacing: 2.5,
-                textTransform: "uppercase",
-              }}
-            >
-              АУЛСТЕЙ
-            </span>
+              className={styles.logo}
+            />
+            <span className={brandTextClassName}>АУЛСТЕЙ</span>
           </div>
-          <p
-            style={{
-              fontSize: 13,
-              color: "rgba(255,255,255,0.42)",
-              lineHeight: 1.85,
-            }}
-          >
+          <p className={styles.description}>
             Приключения для тех, кто хочет большего от жизни. Каждая остановка - это история.
           </p>
         </div>
 
-        <div
-          className="footer-cols"
-          style={{ display: "flex", gap: isMobile ? 40 : 64 }}
-        >
+        <div className={colsClassName}>
           {FOOTER_COLS.map((col) => (
             <div key={col.title}>
-              <div
-                style={{
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "rgba(255,255,255,0.5)",
-                  letterSpacing: 2.5,
-                  textTransform: "uppercase",
-                  marginBottom: isMobile ? 18 : 20,
-                }}
-              >
+              <div className={colTitleClassName}>
                 {col.title}
               </div>
               {col.items.map((item) => (
@@ -90,19 +50,10 @@ export function Footer() {
         </div>
       </div>
 
-      <div
-        style={{
-          borderTop: "1px solid rgba(255,255,255,0.07)",
-          paddingTop: isMobile ? 20 : 22,
-          display: "flex",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: isMobile ? 10 : 12,
-          fontSize: 11,
-          color: "rgba(255,255,255,0.25)",
-          letterSpacing: 0.3,
-        }}
-      >
+      <div className={bottomClassName}>
+        <a href="/policy" className={styles.policyLink}>
+          Политика обработки персональных данных
+        </a>
         <span>© 2026 АУЛСТЕЙ. Все права защищены.</span>
         <span>Сделано с любовью к горам и к Дагестану</span>
       </div>

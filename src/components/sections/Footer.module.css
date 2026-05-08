@@ -1,0 +1,105 @@
+.footer {
+  background: #0d1c14;
+  padding: 54px 60px 30px;
+}
+
+.footerMobile {
+  padding: 44px 20px 24px;
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.innerMobile {
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.brandWrap {
+  max-width: 270px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.brandMobile {
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.logo {
+  width: 21%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brandText {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.brandTextMobile {
+  font-size: 13px;
+}
+
+.description {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.42);
+  line-height: 1.85;
+}
+
+.cols {
+  display: flex;
+  gap: 64px;
+}
+
+.colsMobile {
+  gap: 40px;
+}
+
+.colTitle {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.colTitleMobile {
+  margin-bottom: 18px;
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.3px;
+}
+
+.bottomMobile {
+  padding-top: 20px;
+  gap: 10px;
+}
+
+.policyLink {
+  color: rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+}

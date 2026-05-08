@@ -1,0 +1,121 @@
+.page {
+  font-family: "Montserrat", sans-serif;
+  background: #f7f7f5;
+  color: #1a1a1a;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 120px 32px 80px;
+}
+
+.mainMobile {
+  padding: 102px 18px 56px;
+}
+
+.heroCard {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(30, 61, 47, 0.1);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.06);
+  padding: 36px 40px;
+  margin-bottom: 24px;
+}
+
+.heroCardMobile {
+  padding: 24px 18px;
+}
+
+.heroBadge {
+  color: #1e3d2f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.heroBadgeMobile {
+  font-size: 11px;
+}
+
+.heroTitle {
+  font-size: 44px;
+  line-height: 1.15;
+  color: #0e2017;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.heroTitleMobile {
+  font-size: 28px;
+}
+
+.heroText {
+  color: rgba(26, 26, 26, 0.72);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.heroTextMobile {
+  font-size: 14px;
+}
+
+.sectionCard {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(30, 61, 47, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+  padding: 28px 32px;
+  margin-bottom: 16px;
+}
+
+.sectionCardMobile {
+  padding: 20px 18px;
+}
+
+.sectionTitle {
+  font-size: 26px;
+  line-height: 1.25;
+  color: #1e3d2f;
+  margin-bottom: 14px;
+}
+
+.sectionTitleMobile {
+  font-size: 20px;
+}
+
+.items {
+  display: grid;
+  gap: 10px;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.72;
+  color: rgba(26, 26, 26, 0.84);
+}
+
+.textMobile {
+  font-size: 14px;
+}
+
+.bullets {
+  margin-top: 12px;
+  margin-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.bulletsMobile {
+  margin-left: 18px;
+}
+
+.afterBullets {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
