@@ -6,6 +6,10 @@
   padding: 0;
 }
 
+a {
+  text-decoration: none;
+}
+
 @keyframes heroFadeUp {
   from {
     opacity: 0;
