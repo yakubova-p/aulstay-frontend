@@ -1,10 +1,7 @@
 "use client";
 
-import { useScrollPast } from "../../hooks/useScrollPast.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { FadeIn } from "../ui/FadeIn.jsx";
-import { Nav } from "./Nav.jsx";
-import { Footer } from "./Footer.jsx";
 import styles from "./Policy.module.css";
 
 const policySections = [
@@ -83,7 +80,6 @@ const policySections = [
 ];
 
 export default function Policy() {
-  const scrolled = useScrollPast();
   const isMobile = useIsMobile();
   const mainClassName = `${styles.main} ${isMobile ? styles.mainMobile : ""}`;
   const heroCardClassName = `${styles.heroCard} ${isMobile ? styles.heroCardMobile : ""}`;
@@ -97,8 +93,6 @@ export default function Policy() {
 
   return (
     <div className={styles.page}>
-      <Nav scrolled={scrolled} />
-
       <main className={mainClassName}>
         <FadeIn>
           <section className={heroCardClassName}>
@@ -147,8 +141,6 @@ export default function Policy() {
           </FadeIn>
         ))}
       </main>
-
-      <Footer />
     </div>
   );
 }

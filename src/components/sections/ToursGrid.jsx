@@ -62,7 +62,7 @@ export function ToursGrid() {
             >
               <img className="card-img" src={d.img} alt={d.name} />
 
-              <div
+              {/* <div
                 style={{
                   position: "absolute",
                   top: isMobile ? 12 : 14,
@@ -94,7 +94,7 @@ export function ToursGrid() {
                 >
                   {d.rating.toFixed(1)}
                 </span>
-              </div>
+              </div> */}
 
               <div
                 style={{
@@ -169,7 +169,7 @@ export function ToursGrid() {
             className="primary-btn"
             style={isMobile ? { width: "100%", maxWidth: 400 } : {}}
           >
-            Рейтинг направлений
+            смотреть больше
           </button>
         </div>
       </FadeIn>

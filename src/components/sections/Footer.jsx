@@ -34,7 +34,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className={colsClassName}>
+        {/* <div className={colsClassName}>
           {FOOTER_COLS.map((col) => (
             <div key={col.title}>
               <div className={colTitleClassName}>
@@ -47,7 +47,7 @@ export function Footer() {
               ))}
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
 
       <div className={bottomClassName}>

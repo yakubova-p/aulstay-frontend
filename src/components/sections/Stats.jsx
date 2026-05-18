@@ -2,10 +2,10 @@ import { FadeIn } from "../ui/FadeIn.jsx";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 
 const STATS = [
-  { num: "10+", label: "лет в горах" },
-  { num: "200+", label: "маршрутов" },
-  { num: "98%", label: "довольных клиентов" },
-  { num: "1200", label: "участников" },
+  { num: "40+", label: "аулов и горных локаций" },
+  { num: "300+", label: "солнечных дней в году" },
+  { num: "2000+ м", label: "ГОРНЫЕ ВИДЫ И ЧИСТЫЙ ВОЗДУХ" },
+  { num: "100%", label: "АТМОСФЕРА НАСТОЯЩЕГО ДАГЕСТАНА" },
 ];
 
 export function Stats() {

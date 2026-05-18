@@ -6,6 +6,10 @@
   z-index: 200;
   animation: navIn 0.5s ease both;
 }
+body::-webkit-scrollbar {
+  width: 0; /* Скрыть вертикальный скролл */
+  height: 0; /* Скрыть горизонтальный скролл */
+}
 
 .bar {
   display: flex;
@@ -77,7 +81,7 @@
 }
 
 .mobileMenu {
-  background: rgba(10, 22, 15, 0.97);
+  background: #0c1a12f5;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   animation: menuSlide 0.25s ease both;

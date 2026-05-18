@@ -1,31 +1,36 @@
 import "../styles/global.css";
+import { SiteShell } from "../components/layout/SiteShell.jsx";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aulstay.com";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Aulstay - Горные туры и треккинг",
+    default: "Aulstay — Бронирование домиков и туры в Дагестане",
     template: "%s | Aulstay",
   },
   description:
-    "Горные туры, треккинг и походы с опытным гидом. Маршруты для новичков и опытных путешественников.",
+    "Aulstay — бронирование уютных домиков в Дагестане и туры по живописным местам. Отдых в горах, аутентичные аулы, природа и атмосфера настоящего Дагестана.",
   keywords: [
-    "горные туры",
-    "походы в горы",
-    "треккинг",
-    "гид в горах",
-    "активный отдых",
-    "туризм",
+    "домики в дагестане",
+    "бронирование домиков",
+    "отдых в дагестане",
+    "домики в горах",
+    "туры в дагестан",
+    "аул stay",
+    "дагестан горы",
+    "отдых в аулах",
+    "глэмпинг дагестан",
+    "путешествие в дагестан",
     "Aulstay",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Aulstay - Горные туры и треккинг",
+    title: "Aulstay — Домики и туры в Дагестане",
     description:
-      "Организуем безопасные горные маршруты с опытным гидом: треккинг, йога-туры и походы выходного дня.",
+      "Бронируйте уютные домики в горах Дагестана и открывайте регион через атмосферные туры, природу и традиции.",
     url: "/",
     siteName: "Aulstay",
     locale: "ru_RU",
@@ -35,15 +40,15 @@ export const metadata = {
         url: "/images/главное.jpeg",
         width: 1200,
         height: 630,
-        alt: "Горный тур с Aulstay",
+        alt: "Домики и отдых в Дагестане от Aulstay",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aulstay - Горные туры и треккинг",
+    title: "Aulstay — Домики и отдых в Дагестане",
     description:
-      "Туры в горы с профессиональным сопровождением и продуманной программой маршрута.",
+      "Уютные домики, горы, аулы и туры по Дагестану. Отдых с атмосферой и любовью к региону.",
     images: ["/images/главное.jpeg"],
   },
   robots: {
@@ -62,7 +67,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body>
+        <SiteShell>{children}</SiteShell>
+      </body>
     </html>
   );
 }

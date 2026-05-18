@@ -46,7 +46,7 @@ export function CtaBanner() {
               marginBottom: isMobile ? 16 : 20,
             }}
           >
-            ГОТОВ К СВОЕМУ ПЕРВОМУ ГОРНОМУ ПОХОДУ?
+            Выберите домик для своего путешествия
           </h2>
           <p
             style={{
@@ -56,7 +56,7 @@ export function CtaBanner() {
               lineHeight: 1.8,
             }}
           >
-            Оставь заявку — свяжемся в течение дня и подберём идеальный маршрут
+            Оставь заявку — свяжемся в течение дня и подберём идеальный домик
           </p>
           <button
             type="button"
@@ -85,7 +85,7 @@ export function CtaBanner() {
               e.currentTarget.style.background = "rgba(255,255,255,0.12)";
             }}
           >
-            Записаться на консультацию →
+            оставить заявку
           </button>
         </div>
       </FadeIn>

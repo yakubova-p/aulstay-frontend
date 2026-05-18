@@ -63,10 +63,10 @@ export function Nav({ scrolled }) {
             <span />
             <span />
           </button>
-        ) : (
-          <button type="button" className={`primary-btn ${styles.bookBtnDesktop}`}>
-            Забронировать
-          </button>
+        ) : ( null
+          // <button type="button" className={`primary-btn ${styles.bookBtnDesktop}`}>
+          //   Забронировать
+          // </button>
         )}
       </div>
 
@@ -82,11 +82,11 @@ export function Nav({ scrolled }) {
               {item.name}
             </Link>
           ))}
-          <div className={styles.mobileMenuActions}>
+          {/* <div className={styles.mobileMenuActions}>
             <button type="button" className={`primary-btn ${styles.bookBtnMobile}`}>
               Забронировать
             </button>
-          </div>
+          </div> */}
         </div>
       )}
     </nav>
