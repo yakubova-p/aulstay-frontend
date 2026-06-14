@@ -8,7 +8,7 @@ export function Hero() {
     <section
       style={{
         position: "relative",
-        height: isMobile ? "85vh" : "100vh",
+        height: isMobile ? "45vh" : "100vh",
         minHeight: isMobile ? 520 : 500,
         overflow: "hidden",
       }}

@@ -1,11 +1,56 @@
-import { useState } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { FadeIn } from "../ui/FadeIn.jsx";
-import { destinations } from "../../data/destinations.js";
+import { getHomes, normalizeHomesList } from "../../lib/api.js";
+import { images } from "../../constants/images.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
+
+function formatPrice(value) {
+  return new Intl.NumberFormat("ru-RU").format(value);
+}
+
+function homeLocation(home) {
+  const parts = [home.village, home.district].filter(Boolean);
+  return parts.join(" · ") || "Дагестан";
+}
+
+function homeImage(home) {
+  return home.photos?.[0] ?? images.tour1;
+}
 
 export function ToursGrid() {
   const [hoveredCard, setHoveredCard] = useState(null);
+  const [homes, setHomes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const isMobile = useIsMobile();
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await getHomes();
+        if (!cancelled) setHomes(normalizeHomesList(data));
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message ?? "Не удалось загрузить домики");
+          setHomes([]);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <section
@@ -27,7 +72,7 @@ export function ToursGrid() {
               fontWeight: 600,
             }}
           >
-            Направления
+            Домики
           </div>
           <h2
             style={{
@@ -37,10 +82,24 @@ export function ToursGrid() {
               letterSpacing: 0.5,
             }}
           >
-            ПОПУЛЯРНЫЕ МАРШРУТЫ
+            ПОПУЛЯРНЫЕ ДОМИКИ
           </h2>
         </div>
       </FadeIn>
+
+      {loading && (
+        <p style={{ textAlign: "center", color: "#888", marginBottom: 48 }}>Загрузка…</p>
+      )}
+
+      {error && !loading && (
+        <p style={{ textAlign: "center", color: "#8b2e2e", marginBottom: 48 }}>{error}</p>
+      )}
+
+      {!loading && !error && homes.length === 0 && (
+        <p style={{ textAlign: "center", color: "#888", marginBottom: 48 }}>
+          Пока нет доступных домиков
+        </p>
+      )}
 
       <div
         className="tours-grid"
@@ -52,49 +111,19 @@ export function ToursGrid() {
           margin: "0 auto 48px",
         }}
       >
-        {destinations.map((d, i) => (
-          <FadeIn key={d.id} delay={isMobile ? 0 : i * 0.08}>
-            <div
+        {homes.map((home, i) => (
+          <FadeIn key={home.id} delay={isMobile ? 0 : i * 0.08}>
+            <Link
+              href={`/homes/${home.id}`}
               className="tour-card"
-              style={{ height: isMobile ? 300 : 370 }}
-              onMouseEnter={() => setHoveredCard(d.id)}
+              style={{
+                height: isMobile ? 300 : 370,
+                display: "block",
+              }}
+              onMouseEnter={() => setHoveredCard(home.id)}
               onMouseLeave={() => setHoveredCard(null)}
             >
-              <img className="card-img" src={d.img} alt={d.name} />
-
-              {/* <div
-                style={{
-                  position: "absolute",
-                  top: isMobile ? 12 : 14,
-                  right: isMobile ? 12 : 14,
-                  background: "rgba(255,255,255,0.92)",
-                  backdropFilter: "blur(10px)",
-                  borderRadius: 8,
-                  padding: isMobile ? "5px 10px" : "5px 11px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: isMobile ? 5 : 6,
-                  boxShadow: "0 2px 14px rgba(0,0,0,0.18)",
-                }}
-              >
-                <svg
-                  width={isMobile ? 12 : 13}
-                  height={isMobile ? 12 : 13}
-                  viewBox="0 0 24 24"
-                  fill="#F59E0B"
-                >
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-                <span
-                  style={{
-                    fontSize: isMobile ? 12 : 13,
-                    fontWeight: 700,
-                    color: "#1a1a1a",
-                  }}
-                >
-                  {d.rating.toFixed(1)}
-                </span>
-              </div> */}
+              <img className="card-img" src={homeImage(home)} alt={home.title} />
 
               <div
                 style={{
@@ -103,7 +132,9 @@ export function ToursGrid() {
                   left: 0,
                   right: 0,
                   background:
-                    hoveredCard === d.id ? "rgba(10,24,16,0.82)" : "rgba(10,24,16,0.64)",
+                    hoveredCard === home.id
+                      ? "rgba(10,24,16,0.82)"
+                      : "rgba(10,24,16,0.64)",
                   backdropFilter: "blur(16px)",
                   WebkitBackdropFilter: "blur(16px)",
                   padding: isMobile ? "14px 16px 16px" : "16px 18px 18px",
@@ -127,7 +158,7 @@ export function ToursGrid() {
                       textOverflow: "ellipsis",
                     }}
                   >
-                    {d.name}
+                    {home.title}
                   </div>
                   <div
                     style={{
@@ -136,7 +167,7 @@ export function ToursGrid() {
                       fontWeight: 300,
                     }}
                   >
-                    {d.sub}
+                    {homeLocation(home)}
                   </div>
                 </div>
 
@@ -154,10 +185,10 @@ export function ToursGrid() {
                     letterSpacing: 0.3,
                   }}
                 >
-                  {d.price}
+                  {formatPrice(home.price_per_night)} ₽
                 </div>
               </div>
-            </div>
+            </Link>
           </FadeIn>
         ))}
       </div>

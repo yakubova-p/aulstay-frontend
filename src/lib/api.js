@@ -1,6 +1,7 @@
 import { eachDateInRange } from "./dates.js";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 async function request(path, options = {}) {
   const url = `${API_BASE}${path}`;
@@ -25,6 +26,15 @@ async function request(path, options = {}) {
 
   if (res.status === 204) return null;
   return res.json();
+}
+
+export function getHomes() {
+  return request("/api/v1/homes");
+}
+
+export function normalizeHomesList(data) {
+  if (Array.isArray(data)) return data;
+  return data?.homes ?? data?.items ?? data?.data ?? [];
 }
 
 export function getHome(id) {

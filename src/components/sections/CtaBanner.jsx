@@ -66,7 +66,7 @@ export function CtaBanner() {
               borderRadius: 8,
               padding: isMobile ? "14px 24px" : "16px 40px",
               width: isMobile ? "100%" : "auto",
-              fontFamily: "'Montserrat', sans-serif",
+              fontFamily: "'Roboto Flex', sans-serif",
               fontSize: 13,
               fontWeight: 600,
               color: "#fff",

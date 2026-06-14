@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { images } from "../../constants/images.js";
 import styles from "./Footer.module.css";
@@ -7,7 +8,7 @@ const FOOTER_COLS = [
   { title: "Компания", items: ["Про гида", "Блог", "Отзывы", "Контакты"] },
 ];
 
-export function Footer() {
+export const Footer = forwardRef(function Footer(_props, ref) {
   const isMobile = useIsMobile();
   const footerClassName = `${styles.footer} ${isMobile ? styles.footerMobile : ""}`;
   const innerClassName = `${styles.inner} footer-inner ${isMobile ? styles.innerMobile : ""}`;
@@ -18,7 +19,7 @@ export function Footer() {
   const bottomClassName = `${styles.bottom} ${isMobile ? styles.bottomMobile : ""}`;
 
   return (
-    <footer className={footerClassName}>
+    <footer ref={ref} className={footerClassName}>
       <div className={innerClassName}>
         <div className={styles.brandWrap}>
           <div className={brandClassName}>
@@ -59,4 +60,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+});

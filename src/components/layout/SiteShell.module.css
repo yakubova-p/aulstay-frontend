@@ -1,0 +1,14 @@
+.root {
+  font-family: "Roboto Flex", sans-serif;
+  background: #f7f7f5;
+  color: #1a1a1a;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  background: #f7f7f5;
+  /* min-height: 100vh; */
+}
