@@ -3,10 +3,10 @@ import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { images } from "../../constants/images.js";
 import styles from "./Footer.module.css";
 
-const FOOTER_COLS = [
-  { title: "Туры", items: ["Озеро возле гор", "Ночь в горах", "Йога в горах", "Рассвет"] },
-  { title: "Компания", items: ["Про гида", "Блог", "Отзывы", "Контакты"] },
-];
+// const FOOTER_COLS = [
+//   { title: "Туры", items: ["Озеро возле гор", "Ночь в горах", "Йога в горах", "Рассвет"] },
+//   { title: "Компания", items: ["Про гида", "Блог", "Отзывы", "Контакты"] },
+// ];
 
 export const Footer = forwardRef(function Footer(_props, ref) {
   const isMobile = useIsMobile();

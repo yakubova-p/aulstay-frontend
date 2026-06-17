@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import styles from "./BookingPage.module.css";
 
 export function BookingForm({
   guestName,
   guestPhone,
   guestEmail,
-  guestCount,
   comment,
+  policyAccepted,
   onChange,
   onSubmit,
   submitting,
@@ -61,21 +62,6 @@ export function BookingForm({
       </label>
 
       <label className={styles.field}>
-        <span className={styles.label}>Количество гостей</span>
-        <input
-          type="number"
-          name="guest_count"
-          className={styles.input}
-          min={1}
-          max={20}
-          value={guestCount}
-          onChange={(e) => onChange("guestCount", e.target.value)}
-          required
-          disabled={disabled || submitting}
-        />
-      </label>
-
-      <label className={styles.field}>
         <span className={styles.label}>Комментарий</span>
         <textarea
           name="comment"
@@ -88,12 +74,29 @@ export function BookingForm({
         />
       </label>
 
+      <label className={styles.policyField}>
+        <input
+          type="checkbox"
+          name="policy_accepted"
+          className={styles.policyCheckbox}
+          checked={policyAccepted}
+          onChange={(e) => onChange("policyAccepted", e.target.checked)}
+          disabled={disabled || submitting}
+        />
+        <span className={styles.policyText}>
+          Я согласен(а) с{" "}
+          <Link href="/policy" className={styles.policyLink} target="_blank">
+            политикой обработки персональных данных
+          </Link>
+        </span>
+      </label>
+
       {error && <p className={styles.formError}>{error}</p>}
 
       <button
         type="submit"
         className={`primary-btn ${styles.submitBtn}`}
-        disabled={disabled || submitting}
+        disabled={disabled || submitting || !policyAccepted}
       >
         {submitting ? "Отправляем…" : "Забронировать"}
       </button>

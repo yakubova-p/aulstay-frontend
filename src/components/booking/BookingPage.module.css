@@ -370,6 +370,43 @@
   min-height: 80px;
 }
 
+.policyField {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.policyCheckbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: #1e3d2f;
+  cursor: pointer;
+}
+
+.policyCheckbox:disabled {
+  cursor: not-allowed;
+}
+
+.policyText {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.policyLink {
+  color: #1e3d2f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.policyLink:hover {
+  color: #2d5c47;
+}
+
 .formError {
   font-size: 13px;
   color: #8b2e2e;

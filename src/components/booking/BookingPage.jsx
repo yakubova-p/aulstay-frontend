@@ -51,8 +51,8 @@ export function BookingPage({ homeId }) {
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
-  const [guestCount, setGuestCount] = useState("2");
   const [comment, setComment] = useState("");
+  const [policyAccepted, setPolicyAccepted] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState(null);
@@ -161,8 +161,8 @@ export function BookingPage({ homeId }) {
       guestName: setGuestName,
       guestPhone: setGuestPhone,
       guestEmail: setGuestEmail,
-      guestCount: setGuestCount,
       comment: setComment,
+      policyAccepted: setPolicyAccepted,
     };
     setters[field]?.(value);
     setFormError(null);
@@ -187,6 +187,11 @@ export function BookingPage({ homeId }) {
       return;
     }
 
+    if (!policyAccepted) {
+      setFormError("Подтвердите согласие с политикой обработки персональных данных");
+      return;
+    }
+
     setSubmitting(true);
     try {
       await createBooking({
@@ -196,7 +201,6 @@ export function BookingPage({ homeId }) {
         guest_name: guestName.trim(),
         guest_phone: guestPhone.trim(),
         guest_email: guestEmail.trim(),
-        guest_count: Number(guestCount),
         comment: comment.trim() || undefined,
       });
       setSuccess(true);
@@ -338,8 +342,8 @@ export function BookingPage({ homeId }) {
             guestName={guestName}
             guestPhone={guestPhone}
             guestEmail={guestEmail}
-            guestCount={guestCount}
             comment={comment}
+            policyAccepted={policyAccepted}
             onChange={handleFormChange}
             onSubmit={handleSubmit}
             submitting={submitting}
