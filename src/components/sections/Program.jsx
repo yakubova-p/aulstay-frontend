@@ -5,11 +5,11 @@ import styles from "./Program.module.css";
 
 export function Program() {
   const isMobile = useIsMobile();
-  const sectionClassName = `${styles.section} section-pad ${isMobile ? styles.sectionMobile : ""}`;
+  const sectionClassName = isMobile ? `${styles.section} ${styles.sectionMobile}` : styles.section;
   const headClassName = `${styles.head} ${isMobile ? styles.headMobile : ""}`;
   const subtitleClassName = `${styles.subtitle} ${isMobile ? styles.subtitleMobile : ""}`;
   const titleClassName = `${styles.title} ${isMobile ? styles.titleMobile : ""}`;
-  const gridClassName = `${styles.grid} program-grid ${isMobile ? styles.gridMobile : ""}`;
+  const gridClassName = `${styles.grid} ${isMobile ? styles.gridMobile : ""}`;
   const dayClassName = `${styles.day} ${isMobile ? styles.dayMobile : ""}`;
   const cardTitleClassName = `${styles.cardTitle} ${isMobile ? styles.cardTitleMobile : ""}`;
 
@@ -26,7 +26,7 @@ export function Program() {
         <div className={gridClassName}>
           {PROGRAM_DAYS.map((p, i) => (
             <FadeIn key={p.day} delay={isMobile ? 0 : i * 0.12}>
-              <div className="program-card">
+              <div className={styles.card}>
                 <div className={dayClassName}>{p.day}</div>
                 <h3 className={cardTitleClassName}>{p.title}</h3>
                 <p className={styles.cardText}>{p.text}</p>

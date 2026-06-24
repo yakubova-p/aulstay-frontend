@@ -1,5 +1,6 @@
 import { appendFile, mkdir } from "fs/promises";
 import path from "path";
+import { getEmailError, getPhoneError } from "../../../lib/validation.js";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "partner-requests.txt");
@@ -17,8 +18,14 @@ export async function POST(request) {
   const phone = String(body.phone ?? "").trim();
   const email = String(body.email ?? "").trim();
 
-  if (!phone) {
-    return Response.json({ error: "Укажите номер телефона" }, { status: 400 });
+  const phoneError = getPhoneError(phone);
+  if (phoneError) {
+    return Response.json({ error: phoneError }, { status: 400 });
+  }
+
+  const emailError = getEmailError(email);
+  if (emailError) {
+    return Response.json({ error: emailError }, { status: 400 });
   }
 
   const entry = [

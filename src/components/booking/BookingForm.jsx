@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import styles from "./BookingPage.module.css";
+import styles from "./BookingForm.module.css";
 
 export function BookingForm({
   guestName,
   guestPhone,
   guestEmail,
+  guestCount,
+  maxGuests,
   comment,
   policyAccepted,
   onChange,
@@ -55,7 +57,21 @@ export function BookingForm({
           className={styles.input}
           value={guestEmail}
           onChange={(e) => onChange("guestEmail", e.target.value)}
-          placeholder="anna@example.com"
+          required
+          disabled={disabled || submitting}
+        />
+      </label>
+
+      <label className={styles.field}>
+        <span className={styles.label}>Количество гостей</span>
+        <input
+          type="number"
+          name="guest_count"
+          className={styles.input}
+          value={guestCount}
+          onChange={(e) => onChange("guestCount", Number(e.target.value))}
+          min={1}
+          max={maxGuests || undefined}
           required
           disabled={disabled || submitting}
         />

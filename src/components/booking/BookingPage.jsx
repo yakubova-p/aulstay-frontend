@@ -3,12 +3,20 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
-import { getHome, getHomeCalendar, createBooking, normalizeUnavailableDates } from "../../lib/api.js";
 import {
+  getHome,
+  getHomeCalendar,
+  createBooking,
+  normalizeUnavailableDates,
+} from "../../lib/api.js";
+import {
+  canGoToNextMonth,
+  canGoToPrevMonth,
   daysBetween,
   eachDateInRange,
-  formatDateISO,
+  getBookableCalendarRange,
 } from "../../lib/dates.js";
+import { getEmailError, getPhoneError } from "../../lib/validation.js";
 import { getAmenityLabel } from "../../constants/amenities.js";
 import { BookingCalendar } from "./BookingCalendar.jsx";
 import { BookingForm } from "./BookingForm.jsx";
@@ -51,6 +59,7 @@ export function BookingPage({ homeId }) {
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
+  const [guestCount, setGuestCount] = useState(2);
   const [comment, setComment] = useState("");
   const [policyAccepted, setPolicyAccepted] = useState(false);
 
@@ -58,11 +67,7 @@ export function BookingPage({ homeId }) {
   const [formError, setFormError] = useState(null);
   const [success, setSuccess] = useState(false);
 
-  const calendarFrom = useMemo(() => formatDateISO(today), [today]);
-  const calendarTo = useMemo(() => {
-    const end = new Date(today.getFullYear(), today.getMonth() + 13, 0);
-    return formatDateISO(end);
-  }, [today]);
+  const calendarRange = useMemo(() => getBookableCalendarRange(today), [today]);
 
   useEffect(() => {
     let cancelled = false;
@@ -89,14 +94,18 @@ export function BookingPage({ homeId }) {
   const loadCalendar = useCallback(async () => {
     setCalendarLoading(true);
     try {
-      const data = await getHomeCalendar(homeId, calendarFrom, calendarTo);
+      const data = await getHomeCalendar(
+        homeId,
+        calendarRange.fromISO,
+        calendarRange.toISO,
+      );
       setUnavailable(normalizeUnavailableDates(data));
     } catch {
       /* calendar errors are non-fatal */
     } finally {
       setCalendarLoading(false);
     }
-  }, [homeId, calendarFrom, calendarTo]);
+  }, [homeId, calendarRange]);
 
   useEffect(() => {
     loadCalendar();
@@ -115,6 +124,10 @@ export function BookingPage({ homeId }) {
 
   function handleSelectDate(iso) {
     setFormError(null);
+
+    if (iso > calendarRange.maxBookableISO) {
+      return;
+    }
 
     if (!checkIn || (checkIn && checkOut)) {
       setCheckIn(iso);
@@ -136,7 +149,12 @@ export function BookingPage({ homeId }) {
     setCheckOut(iso);
   }
 
+  const canGoPrev = canGoToPrevMonth(viewYear, viewMonth, calendarRange);
+  const canGoNext = canGoToNextMonth(viewYear, viewMonth, calendarRange);
+
   function handlePrevMonth() {
+    if (!canGoPrev) return;
+
     setViewMonth((m) => {
       if (m === 0) {
         setViewYear((y) => y - 1);
@@ -147,6 +165,8 @@ export function BookingPage({ homeId }) {
   }
 
   function handleNextMonth() {
+    if (!canGoNext) return;
+
     setViewMonth((m) => {
       if (m === 11) {
         setViewYear((y) => y + 1);
@@ -161,6 +181,7 @@ export function BookingPage({ homeId }) {
       guestName: setGuestName,
       guestPhone: setGuestPhone,
       guestEmail: setGuestEmail,
+      guestCount: setGuestCount,
       comment: setComment,
       policyAccepted: setPolicyAccepted,
     };
@@ -187,8 +208,35 @@ export function BookingPage({ homeId }) {
       return;
     }
 
+    if (checkOut > calendarRange.maxBookableISO) {
+      setFormError("Бронирование доступно только на 3 месяца вперёд");
+      return;
+    }
+
     if (!policyAccepted) {
       setFormError("Подтвердите согласие с политикой обработки персональных данных");
+      return;
+    }
+
+    if (!guestCount || guestCount < 1) {
+      setFormError("Укажите количество гостей");
+      return;
+    }
+
+    if (home.max_guests && guestCount > home.max_guests) {
+      setFormError(`Максимум ${home.max_guests} гостей`);
+      return;
+    }
+
+    const phoneError = getPhoneError(guestPhone);
+    if (phoneError) {
+      setFormError(phoneError);
+      return;
+    }
+
+    const emailError = getEmailError(guestEmail, { required: true });
+    if (emailError) {
+      setFormError(emailError);
       return;
     }
 
@@ -201,6 +249,7 @@ export function BookingPage({ homeId }) {
         guest_name: guestName.trim(),
         guest_phone: guestPhone.trim(),
         guest_email: guestEmail.trim(),
+        guest_count: guestCount,
         comment: comment.trim() || undefined,
       });
       setSuccess(true);
@@ -227,7 +276,7 @@ export function BookingPage({ homeId }) {
     return (
       <div className={pageClass}>
         <p className={styles.errorState}>{loadError ?? "Домик не найден"}</p>
-        <div style={{ textAlign: "center", marginTop: 16 }}>
+        <div className={styles.errorBack}>
           <Link href="/" className="ghost-btn">
             На главную
           </Link>
@@ -258,6 +307,15 @@ export function BookingPage({ homeId }) {
 
   const photos = home.photos?.length ? home.photos : [];
   const mainPhoto = photos[activePhoto] ?? photos[0];
+  const hasMultiplePhotos = photos.length > 1;
+
+  function handlePrevPhoto() {
+    setActivePhoto((i) => (i > 0 ? i - 1 : photos.length - 1));
+  }
+
+  function handleNextPhoto() {
+    setActivePhoto((i) => (i < photos.length - 1 ? i + 1 : 0));
+  }
 
   return (
     <div className={pageClass}>
@@ -265,8 +323,30 @@ export function BookingPage({ homeId }) {
         <div>
           {mainPhoto && (
             <div className={styles.gallery}>
-              <img src={mainPhoto} alt={home.title} className={styles.mainPhoto} />
-              {photos.length > 1 && (
+              <div className={styles.mainPhotoWrap}>
+                <img src={mainPhoto} alt={home.title} className={styles.mainPhoto} />
+                {hasMultiplePhotos && (
+                  <>
+                    <button
+                      type="button"
+                      className={`${styles.galleryNav} ${styles.galleryNavPrev}`}
+                      onClick={handlePrevPhoto}
+                      aria-label="Предыдущее фото"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      className={`${styles.galleryNav} ${styles.galleryNavNext}`}
+                      onClick={handleNextPhoto}
+                      aria-label="Следующее фото"
+                    >
+                      ›
+                    </button>
+                  </>
+                )}
+              </div>
+              {hasMultiplePhotos && (
                 <div className={styles.thumbs}>
                   {photos.map((src, i) => (
                     <img
@@ -327,21 +407,26 @@ export function BookingPage({ homeId }) {
             year={viewYear}
             month={viewMonth}
             unavailable={unavailable}
+            maxBookableISO={calendarRange.maxBookableISO}
             checkIn={checkIn}
             checkOut={checkOut}
+            canGoPrev={canGoPrev}
+            canGoNext={canGoNext}
             onSelectDate={handleSelectDate}
             onPrevMonth={handlePrevMonth}
             onNextMonth={handleNextMonth}
           />
 
           <p className={styles.hint}>
-            Сначала выберите дату заезда, затем дату выезда. Занятые даты недоступны для выбора.
+            Сначала выберите дату заезда, затем дату выезда. Бронирование доступно на 3 месяца вперёд.
           </p>
 
           <BookingForm
             guestName={guestName}
             guestPhone={guestPhone}
             guestEmail={guestEmail}
+            guestCount={guestCount}
+            maxGuests={home.max_guests}
             comment={comment}
             policyAccepted={policyAccepted}
             onChange={handleFormChange}

@@ -16,6 +16,38 @@ export function addDays(date, days) {
   return next;
 }
 
+export function addMonths(date, months) {
+  return new Date(date.getFullYear(), date.getMonth() + months, date.getDate());
+}
+
+export function monthIndex(year, month) {
+  return year * 12 + month;
+}
+
+/** Диапазон бронирования: с 1-го числа текущего месяца на 3 месяца вперёд (как на бэкенде). */
+export function getBookableCalendarRange(anchor = new Date()) {
+  const from = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+  const to = addMonths(from, 3);
+
+  return {
+    fromISO: formatDateISO(from),
+    toISO: formatDateISO(to),
+    minYear: from.getFullYear(),
+    minMonth: from.getMonth(),
+    maxYear: to.getFullYear(),
+    maxMonth: to.getMonth(),
+    maxBookableISO: formatDateISO(to),
+  };
+}
+
+export function canGoToPrevMonth(year, month, range) {
+  return monthIndex(year, month) > monthIndex(range.minYear, range.minMonth);
+}
+
+export function canGoToNextMonth(year, month, range) {
+  return monthIndex(year, month) < monthIndex(range.maxYear, range.maxMonth);
+}
+
 export function daysBetween(start, end) {
   const ms = parseDateISO(end) - parseDateISO(start);
   return Math.round(ms / (1000 * 60 * 60 * 24));

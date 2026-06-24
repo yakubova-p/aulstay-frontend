@@ -6,7 +6,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aulstay.com";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Aulstay — Бронирование домиков и туры в Дагестане",
+    default: "Aulstay — Бронирование домиков в Дагестане",
     template: "%s | Aulstay",
   },
   description:

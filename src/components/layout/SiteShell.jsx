@@ -2,8 +2,8 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { useScrollPast } from "../../hooks/useScrollPast.js";
-import { Nav } from "../sections/Nav.jsx";
-import { Footer } from "../sections/Footer.jsx";
+import { Nav } from "./Nav.jsx";
+import { Footer } from "./Footer.jsx";
 import styles from "./SiteShell.module.css";
 
 export function SiteShell({ children }) {
@@ -30,7 +30,7 @@ export function SiteShell({ children }) {
       <Nav scrolled={scrolled} />
       <main
         className={styles.main}
-        style={{ marginBottom: footerHeight }}
+        style={{ "--footer-height": `${footerHeight}px` }}
       >
         {children}
       </main>

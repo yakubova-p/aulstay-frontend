@@ -6,6 +6,7 @@ import { FadeIn } from "../ui/FadeIn.jsx";
 import { getHomes, normalizeHomesList } from "../../lib/api.js";
 import { images } from "../../constants/images.js";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
+import styles from "./HousesList.module.css";
 
 function formatPrice(value) {
   return new Intl.NumberFormat("ru-RU").format(value);
@@ -21,7 +22,6 @@ function homeImage(home) {
 }
 
 export function HousesList({ limit }) {
-  const [hoveredCard, setHoveredCard] = useState(null);
   const [homes, setHomes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -53,107 +53,44 @@ export function HousesList({ limit }) {
   }, []);
 
   const visibleHomes = limit != null ? homes.slice(0, limit) : homes;
+  const gridClassName = isMobile ? `${styles.grid} ${styles.gridMobile}` : styles.grid;
+  const cardClassName = isMobile ? `${styles.card} ${styles.cardMobile}` : styles.card;
+  const overlayClassName = isMobile
+    ? `${styles.cardOverlay} ${styles.cardOverlayMobile}`
+    : styles.cardOverlay;
+  const titleClassName = isMobile
+    ? `${styles.cardTitle} ${styles.cardTitleMobile}`
+    : styles.cardTitle;
+  const locationClassName = isMobile
+    ? `${styles.cardLocation} ${styles.cardLocationMobile}`
+    : styles.cardLocation;
+  const priceClassName = isMobile
+    ? `${styles.cardPrice} ${styles.cardPriceMobile}`
+    : styles.cardPrice;
 
   return (
     <>
-      {loading && (
-        <p style={{ textAlign: "center", color: "#888", marginBottom: 48 }}>Загрузка…</p>
-      )}
+      {loading && <p className={styles.status}>Загрузка…</p>}
 
-      {error && !loading && (
-        <p style={{ textAlign: "center", color: "#8b2e2e", marginBottom: 48 }}>{error}</p>
-      )}
+      {error && !loading && <p className={styles.error}>{error}</p>}
 
       {!loading && !error && visibleHomes.length === 0 && (
-        <p style={{ textAlign: "center", color: "#888", marginBottom: 48 }}>
-          Пока нет доступных домиков
-        </p>
+        <p className={styles.status}>Пока нет доступных домиков</p>
       )}
 
-      <div
-        className="tours-grid"
-        style={{
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-          gap: isMobile ? 18 : 22,
-          maxWidth: 1080,
-          margin: "0 auto",
-        }}
-      >
+      <div className={gridClassName}>
         {visibleHomes.map((home, i) => (
           <FadeIn key={home.id} delay={isMobile ? 0 : i * 0.08}>
-            <Link
-              href={`/homes/${home.id}`}
-              className="tour-card"
-              style={{
-                height: isMobile ? 300 : 370,
-                display: "block",
-              }}
-              onMouseEnter={() => setHoveredCard(home.id)}
-              onMouseLeave={() => setHoveredCard(null)}
-            >
-              <img className="card-img" src={homeImage(home)} alt={home.title} />
+            <Link href={`/homes/${home.id}`} className={cardClassName}>
+              <img className={styles.cardImg} src={homeImage(home)} alt={home.title} />
 
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  background:
-                    hoveredCard === home.id
-                      ? "rgba(10,24,16,0.82)"
-                      : "rgba(10,24,16,0.64)",
-                  backdropFilter: "blur(16px)",
-                  WebkitBackdropFilter: "blur(16px)",
-                  padding: isMobile ? "14px 16px 16px" : "16px 18px 18px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 12,
-                  transition: "background 0.35s ease",
-                }}
-              >
-                <div style={{ minWidth: 0 }}>
-                  <div
-                    style={{
-                      fontSize: isMobile ? 14 : 16,
-                      fontWeight: 700,
-                      color: "#fff",
-                      letterSpacing: 0.2,
-                      marginBottom: 3,
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    {home.title}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: isMobile ? 11 : 12,
-                      color: "rgba(255,255,255,0.6)",
-                      fontWeight: 300,
-                    }}
-                  >
-                    {homeLocation(home)}
-                  </div>
+              <div className={overlayClassName}>
+                <div className={styles.cardInfo}>
+                  <div className={titleClassName}>{home.title}</div>
+                  <div className={locationClassName}>{homeLocation(home)}</div>
                 </div>
 
-                <div
-                  style={{
-                    flexShrink: 0,
-                    background: "rgba(255,255,255,0.15)",
-                    border: "1px solid rgba(255,255,255,0.25)",
-                    borderRadius: 8,
-                    padding: isMobile ? "7px 14px" : "9px 18px",
-                    fontSize: isMobile ? 13 : 14,
-                    fontWeight: 700,
-                    color: "#fff",
-                    backdropFilter: "blur(6px)",
-                    letterSpacing: 0.3,
-                  }}
-                >
+                <div className={priceClassName}>
                   {formatPrice(home.price_per_night)} ₽
                 </div>
               </div>

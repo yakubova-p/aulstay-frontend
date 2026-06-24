@@ -3,7 +3,7 @@ import App from "../App.jsx";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aulstay.com";
 
 export const metadata = {
-  title: "Бронирование домиков и туры в Дагестане",
+  title: "Бронирование домиков в Дагестане",
   description:
     "Aulstay — уютные домики в горах Дагестана и атмосферные туры по живописным местам. Бронируйте отдых среди природы, аулов и гор.",
 };

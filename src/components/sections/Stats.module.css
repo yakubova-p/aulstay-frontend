@@ -1,0 +1,60 @@
+.section {
+  background: #1e3d2f;
+  padding: 56px 60px;
+}
+
+.sectionMobile {
+  padding: 48px 20px;
+}
+
+.grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gridMobile {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.item {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.itemMobile {
+  padding: 16px 8px;
+}
+
+.itemBorderRight {
+  border-right: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.itemBorderBottom {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.num {
+  font-size: 44px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1.5px;
+  margin-bottom: 6px;
+}
+
+.numMobile {
+  font-size: 36px;
+  letter-spacing: -1px;
+}
+
+.label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.labelMobile {
+  font-size: 11px;
+}

@@ -1,4 +1,4 @@
-import { eachDateInRange } from "./dates.js";
+import { expandBookingRanges } from "./dates.js";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
@@ -17,7 +17,7 @@ async function request(path, options = {}) {
     let message = `Ошибка ${res.status}`;
     try {
       const body = await res.json();
-      message = body.message ?? body.error ?? message;
+      message = body.error ?? body.message ?? message;
     } catch {
       /* ignore */
     }
@@ -25,7 +25,10 @@ async function request(path, options = {}) {
   }
 
   if (res.status === 204) return null;
-  return res.json();
+
+  const text = await res.text();
+  if (!text) return null;
+  return JSON.parse(text);
 }
 
 export function getHomes() {
@@ -81,24 +84,19 @@ export function normalizeUnavailableDates(calendarData) {
     return new Set(calendarData);
   }
 
-  const list =
+  const set = new Set(
     calendarData.unavailable_dates ??
-    calendarData.blocked_dates ??
-    calendarData.dates ??
-    calendarData.busy_dates ??
-    [];
+      calendarData.blocked_dates ??
+      calendarData.dates ??
+      calendarData.busy_dates ??
+      [],
+  );
 
-  const set = new Set(list);
+  const periods =
+    calendarData.booked_periods ?? calendarData.bookings ?? [];
 
-  if (calendarData.bookings?.length) {
-    for (const item of calendarData.bookings) {
-      const from = item.check_in ?? item.from ?? item.start;
-      const to = item.check_out ?? item.to ?? item.end;
-      if (!from || !to) continue;
-      for (const d of eachDateInRange(from, to)) {
-        set.add(d);
-      }
-    }
+  for (const date of expandBookingRanges(periods)) {
+    set.add(date);
   }
 
   return set;

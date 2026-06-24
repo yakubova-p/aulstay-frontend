@@ -1,0 +1,40 @@
+.section {
+  background: #f7f7f5;
+  padding: 120px 52px 88px;
+  min-height: 60vh;
+}
+
+.sectionMobile {
+  padding: 96px 20px 64px;
+}
+
+.head {
+  margin-bottom: 48px;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.headMobile {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  color: #1e3d2f;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.titleMobile {
+  font-size: 28px;
+}

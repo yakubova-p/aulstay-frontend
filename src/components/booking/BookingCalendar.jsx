@@ -8,14 +8,17 @@ import {
   getWeekdayLabels,
   isBeforeToday,
 } from "../../lib/dates.js";
-import styles from "./BookingPage.module.css";
+import styles from "./BookingCalendar.module.css";
 
 export function BookingCalendar({
   year,
   month,
   unavailable,
+  maxBookableISO,
   checkIn,
   checkOut,
+  canGoPrev,
+  canGoNext,
   onSelectDate,
   onPrevMonth,
   onNextMonth,
@@ -23,11 +26,16 @@ export function BookingCalendar({
   const days = useMemo(() => getCalendarDays(year, month), [year, month]);
   const weekdays = getWeekdayLabels();
 
+  function isDayDisabled(date) {
+    const iso = formatDateISO(date);
+    return isBeforeToday(date) || iso > maxBookableISO || unavailable.has(iso);
+  }
+
   function dayClass(date) {
     const iso = formatDateISO(date);
     const classes = [styles.day];
 
-    if (isBeforeToday(date)) {
+    if (isBeforeToday(date) || iso > maxBookableISO) {
       classes.push(styles.dayPast);
       return classes.join(" ");
     }
@@ -49,10 +57,8 @@ export function BookingCalendar({
   }
 
   function handleDayClick(date) {
-    if (isBeforeToday(date)) return;
-    const iso = formatDateISO(date);
-    if (unavailable.has(iso)) return;
-    onSelectDate(iso);
+    if (isDayDisabled(date)) return;
+    onSelectDate(formatDateISO(date));
   }
 
   return (
@@ -62,6 +68,7 @@ export function BookingCalendar({
           type="button"
           className={styles.calendarNav}
           onClick={onPrevMonth}
+          disabled={!canGoPrev}
           aria-label="Предыдущий месяц"
         >
           ‹
@@ -71,6 +78,7 @@ export function BookingCalendar({
           type="button"
           className={styles.calendarNav}
           onClick={onNextMonth}
+          disabled={!canGoNext}
           aria-label="Следующий месяц"
         >
           ›
@@ -93,7 +101,7 @@ export function BookingCalendar({
               type="button"
               className={dayClass(date)}
               onClick={() => handleDayClick(date)}
-              disabled={isBeforeToday(date) || unavailable.has(formatDateISO(date))}
+              disabled={isDayDisabled(date)}
             >
               {date.getDate()}
             </button>

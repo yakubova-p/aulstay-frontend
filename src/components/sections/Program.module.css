@@ -83,8 +83,36 @@
   margin-bottom: 10px;
 }
 
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px 26px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border-top: 3px solid #1e3d2f;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
 .cardText {
   font-size: 14px;
   color: #666;
   line-height: 1.85;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 28px 24px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

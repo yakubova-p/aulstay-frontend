@@ -1,0 +1,108 @@
+.form {
+  border-top: 1px solid #eee;
+  padding-top: 22px;
+}
+
+.formTitle {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: "Roboto Flex", sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fafafa;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #1e3d2f;
+  background: #fff;
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.policyField {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.policyCheckbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: #1e3d2f;
+  cursor: pointer;
+}
+
+.policyCheckbox:disabled {
+  cursor: not-allowed;
+}
+
+.policyText {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.policyLink {
+  color: #1e3d2f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.policyLink:hover {
+  color: #2d5c47;
+}
+
+.formError {
+  font-size: 13px;
+  color: #8b2e2e;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.submitBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}

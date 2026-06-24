@@ -1,0 +1,143 @@
+.status {
+  text-align: center;
+  color: #888;
+  margin-bottom: 48px;
+}
+
+.error {
+  text-align: center;
+  color: #8b2e2e;
+  margin-bottom: 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.gridMobile {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 0.84, 0.22, 1),
+    box-shadow 0.42s ease;
+  background: #222;
+  height: 370px;
+  display: block;
+}
+
+.cardMobile {
+  height: 300px;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.025);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s ease;
+}
+
+.card:hover .cardImg {
+  transform: scale(1.07);
+}
+
+.cardOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 24, 16, 0.64);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 16px 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.35s ease;
+}
+
+.cardOverlayMobile {
+  padding: 14px 16px 16px;
+}
+
+.card:hover .cardOverlay {
+  background: rgba(10, 24, 16, 0.82);
+}
+
+.cardInfo {
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.2px;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardTitleMobile {
+  font-size: 14px;
+}
+
+.cardLocation {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 300;
+}
+
+.cardLocationMobile {
+  font-size: 11px;
+}
+
+.cardPrice {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  letter-spacing: 0.3px;
+}
+
+.cardPriceMobile {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .card:hover {
+    transform: translateY(-8px) scale(1.022);
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.28);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

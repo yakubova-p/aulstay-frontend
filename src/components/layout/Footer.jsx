@@ -11,10 +11,10 @@ import styles from "./Footer.module.css";
 export const Footer = forwardRef(function Footer(_props, ref) {
   const isMobile = useIsMobile();
   const footerClassName = `${styles.footer} ${isMobile ? styles.footerMobile : ""}`;
-  const innerClassName = `${styles.inner} footer-inner ${isMobile ? styles.innerMobile : ""}`;
+  const innerClassName = `${styles.inner} ${isMobile ? styles.innerMobile : ""}`;
   const brandClassName = `${styles.brand} ${isMobile ? styles.brandMobile : ""}`;
   const brandTextClassName = `${styles.brandText} ${isMobile ? styles.brandTextMobile : ""}`;
-  const colsClassName = `${styles.cols} footer-cols ${isMobile ? styles.colsMobile : ""}`;
+  const colsClassName = `${styles.cols} ${isMobile ? styles.colsMobile : ""}`;
   const colTitleClassName = `${styles.colTitle} ${isMobile ? styles.colTitleMobile : ""}`;
   const bottomClassName = `${styles.bottom} ${isMobile ? styles.bottomMobile : ""}`;
 
@@ -42,7 +42,7 @@ export const Footer = forwardRef(function Footer(_props, ref) {
                 {col.title}
               </div>
               {col.items.map((item) => (
-                <div key={item} className="footer-link">
+                <div key={item} className={styles.footerLink}>
                   {item}
                 </div>
               ))}

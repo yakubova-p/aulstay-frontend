@@ -19,6 +19,11 @@
   color: #8b2e2e;
 }
 
+.errorBack {
+  text-align: center;
+  margin-top: 16px;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 1fr 380px;
@@ -33,6 +38,44 @@
 
 .gallery {
   margin-bottom: 28px;
+}
+
+.mainPhotoWrap {
+  position: relative;
+}
+
+.galleryNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: rgba(30, 61, 47, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 1;
+}
+
+.galleryNav:hover {
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.galleryNavPrev {
+  left: 10px;
+}
+
+.galleryNavNext {
+  right: 10px;
 }
 
 .mainPhoto {
@@ -177,252 +220,6 @@
   color: #888;
   margin-top: 8px;
   line-height: 1.5;
-}
-
-.calendar {
-  margin-bottom: 24px;
-}
-
-.calendarHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.calendarTitle {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.calendarNav {
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(30, 61, 47, 0.2);
-  border-radius: 8px;
-  background: #fff;
-  cursor: pointer;
-  font-size: 18px;
-  line-height: 1;
-  color: #1e3d2f;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-}
-
-.calendarNav:hover {
-  background: #f0f4f2;
-}
-
-.weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  margin-bottom: 6px;
-}
-
-.weekday {
-  text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: #999;
-  padding: 4px 0;
-}
-
-.daysGrid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-
-.day,
-.dayEmpty {
-  aspect-ratio: 1;
-  border: none;
-  border-radius: 8px;
-  font-family: "Roboto Flex", sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.dayEmpty {
-  visibility: hidden;
-}
-
-.dayAvailable {
-  background: #f0f5f2;
-  color: #1a1a1a;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.dayAvailable:hover {
-  background: #dcebe3;
-}
-
-.dayUnavailable {
-  background: #fdeaea;
-  color: #c45c5c;
-  text-decoration: line-through;
-  cursor: not-allowed;
-  opacity: 0.85;
-}
-
-.dayPast {
-  background: transparent;
-  color: #ccc;
-  cursor: not-allowed;
-}
-
-.daySelected {
-  background: #1e3d2f;
-  color: #fff;
-  cursor: pointer;
-}
-
-.dayInRange {
-  background: #d4e8dc;
-  color: #1e3d2f;
-  cursor: pointer;
-}
-
-.calendarLegend {
-  display: flex;
-  gap: 16px;
-  margin-top: 12px;
-}
-
-.legendItem {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: #888;
-}
-
-.legendDot {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-}
-
-.legendAvailable {
-  background: #f0f5f2;
-  border: 1px solid #c5d9cc;
-}
-
-.legendUnavailable {
-  background: #fdeaea;
-}
-
-.form {
-  border-top: 1px solid #eee;
-  padding-top: 22px;
-}
-
-.formTitle {
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.field {
-  display: block;
-  margin-bottom: 14px;
-}
-
-.label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #555;
-  margin-bottom: 6px;
-}
-
-.input {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-family: "Roboto Flex", sans-serif;
-  font-size: 14px;
-  color: #1a1a1a;
-  background: #fafafa;
-  transition: border-color 0.2s;
-}
-
-.input:focus {
-  outline: none;
-  border-color: #1e3d2f;
-  background: #fff;
-}
-
-.input:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.textarea {
-  resize: vertical;
-  min-height: 80px;
-}
-
-.policyField {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 16px;
-  cursor: pointer;
-}
-
-.policyCheckbox {
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  accent-color: #1e3d2f;
-  cursor: pointer;
-}
-
-.policyCheckbox:disabled {
-  cursor: not-allowed;
-}
-
-.policyText {
-  font-size: 13px;
-  line-height: 1.5;
-  color: #555;
-}
-
-.policyLink {
-  color: #1e3d2f;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.policyLink:hover {
-  color: #2d5c47;
-}
-
-.formError {
-  font-size: 13px;
-  color: #8b2e2e;
-  margin-bottom: 12px;
-  line-height: 1.4;
-}
-
-.submitBtn {
-  width: 100%;
-  margin-top: 4px;
-}
-
-.submitBtn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
 }
 
 .success {

@@ -15,6 +15,7 @@ export function Nav({ scrolled }) {
   const barClassName = `${styles.bar} ${isMobile ? styles.barMobile : ""} ${barSolid ? styles.barSolid : ""} ${scrolled && !menuOpen ? styles.barBordered : ""}`;
   const brandClassName = `${styles.brand} ${isMobile ? styles.brandMobile : ""}`;
   const brandTextClassName = `${styles.brandText} ${isMobile ? styles.brandTextMobile : ""}`;
+  const hamburgerClassName = `${styles.hamburger} ${menuOpen ? styles.hamburgerOpen : ""}`;
 
   useEffect(() => {
     if (!isMobile) setMenuOpen(false);
@@ -44,17 +45,17 @@ export function Nav({ scrolled }) {
         {!isMobile && (
           <div className={styles.navLinks}>
             {NAV_ITEMS.map((item) => (
-              <Link key={item.href} href={item.href} className="nav-btn">
+              <Link key={item.href} href={item.href} className={styles.navBtn}>
                 {item.name}
               </Link>
             ))}
           </div>
         )}
-      
+
         {isMobile ? (
           <button
             type="button"
-            className={`hamburger ${menuOpen ? "open" : ""}`}
+            className={hamburgerClassName}
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={menuOpen}
@@ -76,7 +77,7 @@ export function Nav({ scrolled }) {
             <Link
               key={item.href}
               href={item.href}
-              className="mobile-nav-link"
+              className={styles.mobileNavLink}
               onClick={() => setMenuOpen(false)}
             >
               {item.name}

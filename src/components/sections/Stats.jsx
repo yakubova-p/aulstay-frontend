@@ -1,5 +1,6 @@
 import { FadeIn } from "../ui/FadeIn.jsx";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
+import styles from "./Stats.module.css";
 
 const STATS = [
   { num: "40+", label: "аулов и горных локаций" },
@@ -10,52 +11,34 @@ const STATS = [
 
 export function Stats() {
   const isMobile = useIsMobile();
+  const sectionClassName = isMobile ? `${styles.section} ${styles.sectionMobile}` : styles.section;
+  const gridClassName = isMobile ? `${styles.grid} ${styles.gridMobile}` : styles.grid;
 
   return (
-    <section style={{ background: "#1E3D2F", padding: isMobile ? "48px 20px" : "56px 60px" }}>
-      <div
-        className="stats-grid"
-        style={{
-          maxWidth: 1000,
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: isMobile ? "repeat(2,1fr)" : "repeat(4,1fr)",
-        }}
-      >
-        {STATS.map((s, i) => (
-          <FadeIn key={s.label} delay={i * 0.1}>
-            <div
-              style={{
-                textAlign: "center",
-                padding: isMobile ? "16px 8px" : "8px 0",
-                borderRight: !isMobile && i < 3 ? "1px solid rgba(255,255,255,0.11)" : "none",
-                borderBottom: isMobile && i < 2 ? "1px solid rgba(255,255,255,0.1)" : "none",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: isMobile ? 36 : 44,
-                  fontWeight: 800,
-                  color: "#fff",
-                  letterSpacing: isMobile ? -1 : -1.5,
-                  marginBottom: 6,
-                }}
-              >
-                {s.num}
+    <section className={sectionClassName}>
+      <div className={gridClassName}>
+        {STATS.map((s, i) => {
+          const itemClassName = [
+            styles.item,
+            isMobile ? styles.itemMobile : "",
+            !isMobile && i < 3 ? styles.itemBorderRight : "",
+            isMobile && i < 2 ? styles.itemBorderBottom : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+
+          const numClassName = isMobile ? `${styles.num} ${styles.numMobile}` : styles.num;
+          const labelClassName = isMobile ? `${styles.label} ${styles.labelMobile}` : styles.label;
+
+          return (
+            <FadeIn key={s.label} delay={i * 0.1}>
+              <div className={itemClassName}>
+                <div className={numClassName}>{s.num}</div>
+                <div className={labelClassName}>{s.label}</div>
               </div>
-              <div
-                style={{
-                  fontSize: isMobile ? 11 : 12,
-                  color: "rgba(255,255,255,0.45)",
-                  letterSpacing: 0.4,
-                  textTransform: "uppercase",
-                }}
-              >
-                {s.label}
-              </div>
-            </div>
-          </FadeIn>
-        ))}
+            </FadeIn>
+          );
+        })}
       </div>
     </section>
   );
