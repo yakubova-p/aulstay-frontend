@@ -28,7 +28,7 @@ export const Footer = forwardRef(function Footer(_props, ref) {
               alt="Гид"
               className={styles.logo}
             />
-            <span className={brandTextClassName}>АУЛСТЕЙ</span>
+            <span className={brandTextClassName}>AULSTAY</span>
           </div>
           <p className={styles.description}>
             Домики для тех, кто хочет большего от жизни. Каждая остановка - это история.
