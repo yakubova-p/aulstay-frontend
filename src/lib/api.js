@@ -56,25 +56,21 @@ export function createBooking(payload) {
   });
 }
 
-export async function submitPartnerRequest(payload) {
-  const res = await fetch("/api/partner-requests", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+export function submitPartnerRequest({ name, phone, email }) {
+  const payload = {
+    name: name.trim(),
+    phone: phone.trim(),
+  };
 
-  if (!res.ok) {
-    let message = `Ошибка ${res.status}`;
-    try {
-      const body = await res.json();
-      message = body.error ?? message;
-    } catch {
-      /* ignore */
-    }
-    throw new Error(message);
+  const trimmedEmail = email.trim();
+  if (trimmedEmail) {
+    payload.email = trimmedEmail;
   }
 
-  return res.json();
+  return request("/api/v1/partners", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }
 
 export function normalizeUnavailableDates(calendarData) {

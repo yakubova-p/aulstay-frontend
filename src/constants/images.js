@@ -1,7 +1,7 @@
 export const images = {
   hero: "/images/главное.jpeg",
   logo: "/images/иконка.png",
-  about: "/images/about.svg",
+  about: "/images/about.jpeg",
   cta: "/images/footer.jpeg",
   tour1: "/images/фоновое изображение (1).png",
   tour2: "/images/фоновое изображение (2).png",

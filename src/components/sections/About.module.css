@@ -90,9 +90,9 @@
 }
 
 .imageWrap {
-  border-radius: 20px;
+  border-radius: 8px;
   overflow: hidden;
-  height: 440px;
+  height: 455px;
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.15);
 }
 

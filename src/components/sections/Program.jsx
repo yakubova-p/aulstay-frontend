@@ -18,8 +18,8 @@ export function Program() {
       <div className={styles.container}>
         <FadeIn>
           <div className={headClassName}>
-            <div className={subtitleClassName}>Программа</div>
-            <h2 className={titleClassName}>КАК ПРОХОДИТ ТУР</h2>
+            <div className={subtitleClassName}>AULSTAY</div>
+            <h2 className={titleClassName}>ПОЧЕМУ ИМЕННО МЫ</h2>
           </div>
         </FadeIn>
 
@@ -27,7 +27,7 @@ export function Program() {
           {PROGRAM_DAYS.map((p, i) => (
             <FadeIn key={p.day} delay={isMobile ? 0 : i * 0.12}>
               <div className={styles.card}>
-                <div className={dayClassName}>{p.day}</div>
+                {/* <div className={dayClassName}>{p.day}</div> */}
                 <h3 className={cardTitleClassName}>{p.title}</h3>
                 <p className={styles.cardText}>{p.text}</p>
               </div>

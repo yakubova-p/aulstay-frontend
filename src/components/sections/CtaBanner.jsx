@@ -54,6 +54,11 @@ export function CtaBanner() {
     e.preventDefault();
     setError(null);
 
+    if (!name.trim()) {
+      setError("Укажите ваше имя");
+      return;
+    }
+
     const phoneError = getPhoneError(phone);
     if (phoneError) {
       setError(phoneError);
@@ -109,7 +114,7 @@ export function CtaBanner() {
           <div className={styles.inner}>
             <h2 className={titleClassName}>Станьте нашим партнёром</h2>
             <p className={textClassName}>
-              Добавьте свой домик в каталог и находите новых гостей. Мы свяжемся с вами в течение дня.
+              Оставьте заявку, чтобы добавить ваш домик в каталог. Мы свяжемся с вами в течение дня.
             </p>
             <button type="button" onClick={openForm} className={ctaBtnClassName}>
               оставить заявку
@@ -158,11 +163,14 @@ export function CtaBanner() {
             ) : (
               <form onSubmit={handleSubmit} noValidate>
                 <label className={styles.field}>
-                  <span className={styles.fieldLabel}>ФИО</span>
+                  <span className={styles.fieldLabel}>
+                    ФИО <span className={styles.required}>*</span>
+                  </span>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
+                    required
                     disabled={submitting}
                     className={styles.input}
                   />

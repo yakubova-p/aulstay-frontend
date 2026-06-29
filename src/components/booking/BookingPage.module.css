@@ -82,7 +82,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: 8px;
   display: block;
   background: #e8e8e4;
   box-shadow: 0 8px 36px rgba(0, 0, 0, 0.1);
@@ -167,7 +167,7 @@
   position: sticky;
   top: 96px;
   background: #fff;
-  border-radius: 20px;
+  border-radius: 8px;
   padding: 28px 24px;
   box-shadow: 0 4px 32px rgba(0, 0, 0, 0.08);
 }
@@ -226,7 +226,7 @@
   text-align: center;
   padding: 48px 24px;
   background: #fff;
-  border-radius: 20px;
+  border-radius: 8px;
   max-width: 520px;
   margin: 100px auto 80px;
   box-shadow: 0 4px 32px rgba(0, 0, 0, 0.08);

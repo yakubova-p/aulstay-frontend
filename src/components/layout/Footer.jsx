@@ -31,7 +31,7 @@ export const Footer = forwardRef(function Footer(_props, ref) {
             <span className={brandTextClassName}>АУЛСТЕЙ</span>
           </div>
           <p className={styles.description}>
-            Приключения для тех, кто хочет большего от жизни. Каждая остановка - это история.
+            Домики для тех, кто хочет большего от жизни. Каждая остановка - это история.
           </p>
         </div>
 
