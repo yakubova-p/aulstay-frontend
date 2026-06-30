@@ -11,25 +11,11 @@ export const metadata = {
 export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TravelAgency",
-        name: "Aulstay",
-        url: siteUrl,
-        description:
-          "Горные туры и треккинг с профессиональным гидом для новичков и опытных путешественников.",
-      },
-      {
-        "@type": "TouristTrip",
-        name: "Горные маршруты Aulstay",
-        provider: {
-          "@type": "Organization",
-          name: "Aulstay",
-          url: siteUrl,
-        },
-        touristType: ["Новички", "Опытные путешественники"],
-      },
-    ],
+    "@type": "LodgingBusiness",
+    name: "Aulstay",
+    url: siteUrl,
+    description:
+      "Бронирование уютных домиков в горах Дагестана для отдыха среди природы и аулов.",
   };
 
   return (
