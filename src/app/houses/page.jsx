@@ -4,7 +4,7 @@ import { getHomes, normalizeHomesList } from "../../lib/api.js";
 const fallbackMetadata = {
   title: "Все домики",
   description:
-    "Каталог уютных домиков Aulstay в Дагестане — выберите место для отдыха в горах и забронируйте онлайн.",
+    "Каталог домиков Aulstay в Дагестане. Удобное бронирование домов онлайн.",
   alternates: {
     canonical: "/houses",
   },
@@ -18,7 +18,7 @@ function buildHousesMetadata(homes) {
   }
 
   const namesList = titles.join(", ");
-  const description = `Каталог домиков Aulstay в Дагестане: ${namesList}. Выберите место для отдыха в горах и забронируйте онлайн.`;
+  const description = `Каталог домиков Aulstay в Дагестане: ${namesList}. Удобное бронирование домов онлайн.`;
 
   return {
     title: "Все домики",

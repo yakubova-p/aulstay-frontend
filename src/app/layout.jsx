@@ -9,16 +9,12 @@ export const metadata = {
     default: "Aulstay — Бронирование домиков в Дагестане",
     template: "%s | Aulstay",
   },
-  description:
-    "Aulstay — бронирование уютных домиков в Дагестане.",
+  description: "Удобное бронирование домов в Дагестане.",
   keywords: [
     "домики в дагестане",
     "бронирование домиков",
     "отдых в дагестане",
-    "домики в горах",
     "аул stay",
-    "дагестан горы",
-    "отдых в аулах",
     "глэмпинг дагестан",
     "путешествие в дагестан",
     "Aulstay",
@@ -28,8 +24,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Aulstay — Домики в Дагестане",
-    description:
-      "Бронируйте уютные домики в горах Дагестана — природа, аулы и традиции региона.",
+    description: "Удобное бронирование домов в Дагестане.",
     url: "/",
     siteName: "Aulstay",
     locale: "ru_RU",
@@ -46,8 +41,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Aulstay — Домики и отдых в Дагестане",
-    description:
-      "Уютные домики по Дагестану. Отдых с атмосферой и любовью к региону.",
+    description: "Удобное бронирование домов в Дагестане.",
     images: ["/images/главное.jpeg"],
   },
   robots: {
