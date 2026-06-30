@@ -1,7 +1,9 @@
 import { expandBookingRanges } from "./dates.js";
 
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+  process.env.NODE_ENV === "development"
+    ? process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
+    : "";
 
 async function request(path, options = {}) {
   const url = `${API_BASE}${path}`;
