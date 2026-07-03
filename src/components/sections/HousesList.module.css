@@ -23,6 +23,11 @@
   gap: 18px;
 }
 
+.gridItem {
+  min-width: 0;
+  width: 100%;
+}
+
 .card {
   border-radius: 8px;
   overflow: hidden;
@@ -33,6 +38,8 @@
     transform 0.42s cubic-bezier(0.22, 0.84, 0.22, 1),
     box-shadow 0.42s ease;
   background: #222;
+  width: 100%;
+  min-width: 0;
   height: 370px;
   display: block;
 }
@@ -47,8 +54,11 @@
 }
 
 .cardImg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  max-width: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.65s ease;

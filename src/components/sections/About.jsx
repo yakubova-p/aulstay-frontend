@@ -49,6 +49,13 @@ export default function About() {
 которые хотят почувствовать настоящий Дагестан.
         
             </p>
+
+            {/* <div className={styles.contacts}>
+              <div className={styles.contactsLabel}>Контакты</div>
+              <a href="mailto:ypatya00@mail.ru" className={styles.contactLink}>
+                ypatya00@mail.ru
+              </a>
+            </div> */}
           </div>
         </FadeIn>
 

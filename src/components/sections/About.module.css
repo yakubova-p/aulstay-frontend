@@ -75,6 +75,32 @@
   margin-bottom: 0px;
 }
 
+.contacts {
+  margin-top: 32px;
+}
+
+.contactsLabel {
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  color: #1e3d2f;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.contactLink {
+  font-size: 15px;
+  color: #1e3d2f;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.contactLink:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
 .buttonGroup {
   display: flex;
   gap: 12px;

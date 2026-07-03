@@ -36,12 +36,22 @@
   gap: 32px;
 }
 
+.layout > * {
+  min-width: 0;
+}
+
 .gallery {
   margin-bottom: 28px;
 }
 
 .mainPhotoWrap {
   position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8e8e4;
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.1);
 }
 
 .galleryNav {
@@ -79,13 +89,13 @@
 }
 
 .mainPhoto {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
+  max-width: 100%;
   object-fit: cover;
-  border-radius: 8px;
   display: block;
-  background: #e8e8e4;
-  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.1);
 }
 
 .thumbs {

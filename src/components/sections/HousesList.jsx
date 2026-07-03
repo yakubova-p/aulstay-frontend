@@ -80,7 +80,7 @@ export function HousesList({ limit }) {
 
       <div className={gridClassName}>
         {visibleHomes.map((home, i) => (
-          <FadeIn key={home.id} delay={isMobile ? 0 : i * 0.08}>
+          <FadeIn key={home.id} delay={isMobile ? 0 : i * 0.08} className={styles.gridItem}>
             <Link href={`/homes/${home.id}`} className={cardClassName}>
               <img className={styles.cardImg} src={homeImage(home)} alt={home.title} />
 
