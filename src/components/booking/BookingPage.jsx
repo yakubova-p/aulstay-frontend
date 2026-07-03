@@ -31,6 +31,10 @@ function formatDisplayDate(iso) {
   return `${d}.${m}.${y}`;
 }
 
+function formatDescription(text) {
+  return text.replace(/\\n/g, "\n");
+}
+
 function rangeHasUnavailable(checkIn, checkOut, unavailable) {
   for (const d of eachDateInRange(checkIn, checkOut)) {
     if (unavailable.has(d)) return true;
@@ -368,7 +372,9 @@ export function BookingPage({ homeId }) {
             {home.district}
             {home.village ? ` · ${home.village}` : ""}
           </p>
-          {home.description && <p className={styles.description}>{home.description}</p>}
+          {home.description && (
+            <p className={styles.description}>{formatDescription(home.description)}</p>
+          )}
 
           {home.amenities?.length > 0 && (
             <div className={styles.amenities}>

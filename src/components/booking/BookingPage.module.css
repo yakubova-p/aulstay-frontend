@@ -104,6 +104,12 @@
   margin-top: 12px;
   overflow-x: auto;
   padding-bottom: 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.thumbs::-webkit-scrollbar {
+  display: none;
 }
 
 .thumb {
@@ -154,6 +160,7 @@
   line-height: 1.7;
   color: #444;
   margin-bottom: 24px;
+  white-space: pre-line;
 }
 
 .amenities {
